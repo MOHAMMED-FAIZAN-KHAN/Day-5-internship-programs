@@ -2,11 +2,22 @@
 
 Run all commands from the project root:
 
+> The `$jar` variable does not remain available in a newly opened terminal. Always run the setup block below first.
+
 ```powershell
 cd "c:\Users\Student\OneDrive\Desktop\MF_KHAN\PROJECTS AND CODES\Day_5-"
 
 $jar = Resolve-Path "Day_5\JDBCPrograms\Lib\mysql-connector-j-26.10.0.jar"
 ```
+
+Verify that both paths exist:
+
+```powershell
+Test-Path "Day_5\JDBCPrograms\DisplayStudent.java"
+Test-Path "Day_5\JDBCPrograms\Lib\mysql-connector-j-26.10.0.jar"
+```
+
+Both commands should return `True`.
 
 ## Compile All Java Programs
 
@@ -14,6 +25,8 @@ $jar = Resolve-Path "Day_5\JDBCPrograms\Lib\mysql-connector-j-26.10.0.jar"
 javac -cp "$jar" "Day_5\JDBCPrograms\*.java" "Day_5\Day_5_miniProject\*.java"
 ```
 ----------------------------------------------------------
+
+
 ## Test Database Connection
 
 **Operation:** Test MySQL connection
@@ -159,3 +172,27 @@ javac -version
 git --version
 git status
 ```
+
+## Troubleshooting: No Source Files
+
+If `javac` shows `error: no source files`, re-run the setup block and verify the file exists:
+
+```powershell
+cd "c:\Users\Student\OneDrive\Desktop\MF_KHAN\PROJECTS AND CODES\Day_5-"
+Test-Path "Day_5\JDBCPrograms\DisplayStudent.java"
+$jar = Resolve-Path "Day_5\JDBCPrograms\Lib\mysql-connector-j-26.10.0.jar"
+
+javac -cp "$jar" "Day_5\JDBCPrograms\DisplayStudent.java"
+java -cp "$jar;." Day_5.JDBCPrograms.DisplayStudent
+```
+
+## Troubleshooting: No Suitable JDBC Driver
+
+If Java reports `No suitable driver found`, reset `$jar` before running the program:
+
+```powershell
+$jar = Resolve-Path "Day_5\JDBCPrograms\Lib\mysql-connector-j-26.10.0.jar"
+java -cp "$jar;." Day_5.JDBCPrograms.DisplayStudent
+```
+
+Do not run `java` with only `;.` because the MySQL Connector/J JAR is then missing from the Java classpath.
